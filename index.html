@@ -58,7 +58,8 @@ jaBtn.addEventListener("click", () => {
   window.location.href = "ja.html";
 });
 
-neinBtn.addEventListener("mouseover", () => {
+function wegspringen(e) {
+  if (e) e.preventDefault();
   if (versuche >= 10) return;
 
   versuche++;
@@ -74,7 +75,10 @@ neinBtn.addEventListener("mouseover", () => {
   const y = Math.random() * (window.innerHeight - 60);
   neinBtn.style.left = x + "px";
   neinBtn.style.top = y + "px";
-});
+}
+
+neinBtn.addEventListener("mouseover", wegspringen);
+neinBtn.addEventListener("touchstart", wegspringen);
 </script>
 </body>
 </html>
